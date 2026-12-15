@@ -217,10 +217,10 @@ typedef enum {
 #define SPEED_LEVEL                 (1)
 
 #define INIT_LOGO_ON_OFF            (LOGO_LED_ON)
-#define INIT_LOGO_MODE              (LOGO_WAVE_RGB_MODE)
-#define INIT_LOGO_COLOUR            (LOGO_MIN_COLOUR)
+#define INIT_LOGO_MODE              (LOGO_LIGHT_MODE)
+#define INIT_LOGO_COLOUR            (190)
 #define INIT_LOGO_SATURATION        (LOGO_MAX_SATURATION)
-#define INIT_LOGO_BRIGHTNESS        (LOGO_MAX_BRIGHTNESS)
+#define INIT_LOGO_BRIGHTNESS        (154)
 #define INIT_LOGO_SPEED             (2)
 
 #define LOGO_ONLY_OFF               (0)

@@ -23,6 +23,13 @@
     },
     "rgb_matrix": {
         "driver": "custom",
+        "default": {
+            "animation": "solid_reactive_simple",
+            "hue": 184,
+            "sat": 255,
+            "val": 152,
+            "speed": 128
+        },
         "animations": {
             "solid_color": true,
             "alphas_mods": true,
@@ -57,8 +64,8 @@
             "pixel_rain": false,
             "typing_heatmap": false,
             "digital_rain": true,
-            "solid_reactive_simple": false,
-            "solid_reactive": true,
+            "solid_reactive_simple": true,
+            "solid_reactive": false,
             "solid_reactive_wide": true,
             "solid_reactive_multiwide": true,
             "solid_reactive_cross": true,
