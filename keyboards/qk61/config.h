@@ -44,6 +44,9 @@
 #define RGB_MATRIX_MAXIMUM_BRIGHTNESS 200
 #define RGB_MATRIX_SLEEP
 
+// let TT tap-toggle require two taps
+#define TAPPING_TOGGLE 2
+
 // from via
 #define DYNAMIC_KEYMAP_EEPROM_MAX_ADDR  1151
 #define EEPROM_SIZE 1152
