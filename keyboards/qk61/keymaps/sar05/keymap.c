@@ -16,6 +16,31 @@
 #include QMK_KEYBOARD_H
 #include "common/rdmctmzt_common.h"
 
+enum custom_keycodes {
+    RGB_REACTIVE_SIMPLE = SAFE_RANGE,
+    RGB_SOLID_COLOR,
+};
+
+#define RGB_RCT RGB_REACTIVE_SIMPLE
+#define RGB_SLD RGB_SOLID_COLOR
+
+bool process_record_user(uint16_t keycode, keyrecord_t *record) {
+    switch (keycode) {
+        case RGB_REACTIVE_SIMPLE:
+            if (record->event.pressed) {
+                rgb_matrix_mode(RGB_MATRIX_SOLID_REACTIVE_SIMPLE);
+            }
+            return false;
+        case RGB_SOLID_COLOR:
+            if (record->event.pressed) {
+                rgb_matrix_mode(RGB_MATRIX_SOLID_COLOR);
+            }
+            return false;
+    }
+
+    return true;
+}
+
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     [0] = LAYOUT_60_ansi(
         QK_GESC, KC_1,     KC_2,     KC_3,      KC_4,      KC_5,     KC_6,     KC_7,    KC_8,     KC_9,     KC_0,     KC_MINS,  KC_EQL,   KC_BSPC,
@@ -35,7 +60,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         TO(0),   _______,  _______,  _______,   _______,   _______,  _______,  KC_MPRV, KC_MPLY,  KC_MNXT,  KC_MUTE,  KC_VOLD,  KC_VOLU,  _______,
         _______, _______,  _______,  _______,   _______,   _______,  _______,  _______, _______,  _______,  _______,  _______,  _______,  _______,
         _______, _______,  _______,  _______,   _______,   _______,  KC_LEFT,  KC_DOWN, KC_UP,    KC_RIGHT, _______,  _______,            _______,
-        MO(3),   _______,  _______,  _______,   _______,   _______,  _______,  _______, _______,  _______,            _______,            _______,
+        MO(3),   _______,  _______,  _______,   _______,   _______,  _______,  _______, RGB_RCT,   RGB_SLD,            _______,            _______,
         _______, _______,  _______,                        _______,                               _______,  _______,  _______,  _______
     ),
     [3] = LAYOUT_60_ansi(
